@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel - Login</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 16px; background: #f6f6f6; }
+    form { background: #fff; padding: 20px; border-radius: 10px; max-width: 360px; margin: auto; }
+    input { width: 100%; padding: 10px; margin-bottom: 10px; box-sizing: border-box; }
+    button { width: 100%; padding: 10px; background: #1d3557; color: #fff; border: none; }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center;">Panel del comercio</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Entrar</button>
+  </form>
+</body>
+</html>

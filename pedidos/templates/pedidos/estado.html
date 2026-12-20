@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido {{ pedido.numero }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 16px; background: #f6f6f6; }
+    .card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+    .estado { font-size: 20px; font-weight: bold; color: #e63946; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Pedido {{ pedido.numero }}</h2>
+    <p>Cliente: {{ pedido.cliente_nombre }} ({{ pedido.cliente_telefono }})</p>
+    <p>Estado: <span id="estado-actual" class="estado">{{ pedido.get_estado_display }}</span></p>
+    <p>Pagado: <span id="pagado-actual">{% if pedido.pagado %}Sí{% else %}No{% endif %}</span></p>
+  </div>
+
+  <div class="card">
+    <h3>Detalle</h3>
+    <ul>
+      {% for item in pedido.items.all %}
+        <li>{{ item.cantidad }} x {{ item.producto.nombre }} — ${{ item.subtotal }}</li>
+      {% endfor %}
+    </ul>
+    <p><strong>Total USD:</strong> ${{ pedido.total_usd }}</p>
+    <p><strong>Total Bs:</strong> Bs. {{ total_bs|floatformat:2 }} (tasa {{ tasa_bs }})</p>
+  </div>
+
+  <script>
+    // Actualización de estado sin recargar (extra)
+    const estadoSpan = document.getElementById('estado-actual');
+    const pagadoSpan = document.getElementById('pagado-actual');
+    setInterval(async () => {
+      try {
+        const res = await fetch("{% url 'estado_pedido_json' pedido.numero %}");
+        if (!res.ok) return;
+        const data = await res.json();
+        estadoSpan.textContent = data.estado_display;
+        pagadoSpan.textContent = data.pagado ? 'Sí' : 'No';
+      } catch (e) {}
+    }, 3000);
+  </script>
+</body>
+</html>
