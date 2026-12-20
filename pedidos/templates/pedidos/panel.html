@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel - {{ comercio.nombre }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 16px; background: #f6f6f6; }
+    .pedido { background: #fff; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+    select, button { padding: 6px; }
+  </style>
+</head>
+<body>
+  <h2>{{ comercio.nombre }} — Pedidos</h2>
+  <form method="post" action="{% url 'logout' %}" style="margin-bottom:12px;">
+    {% csrf_token %}
+    <button type="submit">Cerrar sesión</button>
+  </form>
+
+  {% for pedido in pedidos %}
+    <div class="pedido">
+      <strong>{{ pedido.numero }}</strong> — {{ pedido.nombre_cliente }} ({{ pedido.numero_tlf }})<br>
+      Total: ${{ pedido.total_usd }} | Pagado: {% if pedido.pagado %}Sí{% else %}No{% endif %}<br>
+      Estado actual: <strong>{{ pedido.get_estado_display }}</strong>
+      <form method="post" action="{% url 'cambiar_estado' pedido.pk %}" style="margin-top:6px;">
+        {% csrf_token %}
+        <select name="estado">
+          {% for valor, etiqueta in estados %}
+            <option value="{{ valor }}" {% if pedido.estado == valor %}selected{% endif %}>{{ etiqueta }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Cambiar</button>
+      </form>
+    </div>
+  {% empty %}
+    <p>No hay pedidos aún.</p>
+  {% endfor %}
+</body>
+</html>

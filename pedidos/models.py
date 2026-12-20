@@ -16,7 +16,7 @@ class Comercio(models.Model):
         return self.name
 
     
-class producto(models.Model):
+class Producto(models.Model):
     comercio = models.ForeignKey(
         Comercio, on_delete=models.CASCADE, related_name='productos'
         )
@@ -28,7 +28,7 @@ class producto(models.Model):
     def __str__(self):
         return f'{self.nombre,}{self.precio_usd}'
 
-class pedido(models.Model):
+class Pedido(models.Model):
     estadoRecibido='Recibido'
     estadoPreparando='en-preparacion'
     estadoListo= 'listo'
@@ -60,9 +60,9 @@ class pedido(models.Model):
     def __str__(self):
         return f'{self.numero} - {self.comercio.nombre}'
     
-class item_pedido(models.Model):
-    pedido= models.ForeignKey( pedido, on_delete=models.CASCADE, related_name='items')
-    producto = models.ForeignKey(producto, on_delete=models.PROTECT)
+class ItemPedido(models.Model):
+    pedido= models.ForeignKey( Pedido, on_delete=models.CASCADE, related_name='items')
+    producto = models.ForeignKey(Producto, on_delete=models.PROTECT)
     cantidad= models.PositiveIntegerField(default=1)
     precio_unitario= models.DecimalField(max_digits=5, decimal_places=2)
 
@@ -71,5 +71,5 @@ class item_pedido(models.Model):
         return self.cantidad * self.precio-unitario
 
     def __str__(self):
-        return f'{self.cantidad} x {self.produto.nombre}'
+        return f'{self.cantidad} x {self.Produto.nombre}'
     

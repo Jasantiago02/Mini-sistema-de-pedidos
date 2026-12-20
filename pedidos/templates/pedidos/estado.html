@@ -13,7 +13,7 @@
 <body>
   <div class="card">
     <h2>Pedido {{ pedido.numero }}</h2>
-    <p>Cliente: {{ pedido.cliente_nombre }} ({{ pedido.cliente_telefono }})</p>
+    <p>Cliente: {{ pedido.nombre_cliente }} ({{ pedido.numero_tlf }})</p>
     <p>Estado: <span id="estado-actual" class="estado">{{ pedido.get_estado_display }}</span></p>
     <p>Pagado: <span id="pagado-actual">{% if pedido.pagado %}Sí{% else %}No{% endif %}</span></p>
   </div>
