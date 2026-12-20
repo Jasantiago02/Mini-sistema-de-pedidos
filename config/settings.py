@@ -148,3 +148,5 @@ MEDIA_ROOT = BASE_DIR / 'media'
 LOGIN_URL = '/panel/login/'
 LOGIN_REDIRECT_URL = '/panel/'
 LOGOUT_REDIRECT_URL = '/panel/login/'
+
+TASA_BS = env.float("TASA_BS", default=36.50)
