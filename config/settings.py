@@ -18,11 +18,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 env= environ.Env(
     DEBUG=(bool, False),
-    SECRET_KEY(str,""),
-    ALLOWED_HOST=(list,["localhost","127.0.0.1"]),
+    SECRET_KEY=(str,""),
+    ALLOWED_HOSTs=(list,["localhost","127.0.0.1"]),
 )
 
-environ.Env.read_env(BASE_DIR / "env")
+environ.Env.read_env(BASE_DIR / ".env")
 
 DEBUG = env("DEBUG")
 SECRET_KEY = env("SECRET_KEY")
